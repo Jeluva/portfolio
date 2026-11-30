@@ -7,7 +7,9 @@
 <meta name="description" content="Full stack engineer for data and AI products. React, TypeScript, Python, SQL, Supabase. Open to remote roles.">
 <meta property="og:title" content="Jerónimo Vazza">
 <meta property="og:description" content="Full stack engineer for data and AI products">
-<meta name="theme-color" content="#0b0d14">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -22,9 +24,36 @@
     --muted: #7a8296;
     --line: rgba(238, 240, 245, 0.08);
     --accent: #f0a64a;
+    --accent-ink: #f0a64a;
+    --accent-hover: #f6c07c;
+    --primary-bg: #eef0f5;
+    --primary-fg: #07080d;
+    --primary-hover: #ffffff;
+    --secondary-hover: #222736;
+    --hl: rgba(255,255,255,0.12);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --deep: #ffffff;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --raised: #eceff4;
+      --text: #111827;
+      --text-2: #4b5565;
+      --muted: #6b7487;
+      --line: rgba(17, 24, 39, 0.08);
+      --accent: #e0902e;
+      --accent-ink: #9a5a0c;
+      --accent-hover: #7a4609;
+      --primary-bg: #111827;
+      --primary-fg: #ffffff;
+      --primary-hover: #1f2937;
+      --secondary-hover: #e2e6ee;
+      --hl: rgba(255,255,255,0.6);
+    }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; background: var(--bg); }
@@ -52,7 +81,7 @@
     transition: background-color 150ms var(--ease), color 150ms var(--ease);
   }
   .lang button:hover { color: var(--text); }
-  .lang button[aria-pressed="true"] { background: var(--raised); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+  .lang button[aria-pressed="true"] { background: var(--raised); color: var(--text); box-shadow: inset 0 1px 0 var(--hl), 0 0 0 1px var(--line); }
 
   .hero { padding: 96px 0 96px; }
   .name { font-size: 16px; font-weight: 500; color: var(--text-2); margin-bottom: 24px; }
@@ -73,10 +102,10 @@
     transition: background-color 150ms var(--ease), transform 150ms var(--ease);
   }
   .btn:active { transform: scale(0.98); }
-  .btn.primary { background: var(--text); color: var(--deep); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); }
-  .btn.primary:hover { background: #ffffff; }
+  .btn.primary { background: var(--primary-bg); color: var(--primary-fg); box-shadow: inset 0 1px 0 var(--hl); }
+  .btn.primary:hover { background: var(--primary-hover); }
   .btn.secondary { background: var(--raised); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
-  .btn.secondary:hover { background: #222736; }
+  .btn.secondary:hover { background: var(--secondary-hover); }
   .textlink { color: var(--text-2); padding: 0 8px; transition: color 150ms var(--ease); }
   .textlink:hover { color: var(--text); }
 
@@ -87,8 +116,8 @@
   .stack { font: 400 12px/16px var(--mono); color: var(--muted); margin-top: 12px; }
   .body { color: var(--text-2); margin-top: 4px; max-width: 64ch; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: 14px; }
-  .links a { color: var(--accent); transition: color 150ms var(--ease); }
-  .links a:hover { color: #f6c07c; }
+  .links a { color: var(--accent-ink); transition: color 150ms var(--ease); }
+  .links a:hover { color: var(--accent-hover); }
   .links span { color: var(--muted); }
 
   .focus { border-top: 1px solid var(--line); }
@@ -111,7 +140,7 @@
   .more ul { list-style: none; margin: 0; padding: 0; }
   .more li { font-size: 14px; line-height: 20px; margin: 6px 0; }
   .more li a { color: var(--text); transition: color 150ms var(--ease); }
-  .more li a:hover { color: var(--accent); }
+  .more li a:hover { color: var(--accent-ink); }
   .more li span { display: block; font: 400 12px/16px var(--mono); color: var(--muted); }
 
   .certs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -239,9 +268,9 @@
       <div class="row">
         <div class="row-head">
           <h3 data-i18n="orveT">Orve, formerly Pendant</h3>
-          <span class="meta" data-i18n="orveMeta">Sep 2026 to now · 2nd place HackaTwin</span>
+          <span class="meta" data-i18n="orveMeta">Sep 2026 to now · 2nd place HackaTwin AI track</span>
         </div>
-        <p class="body" data-i18n="orve">An always-on second brain. A phone app records and transcribes the day and turns what was said into people, to-dos and decisions that land in your notes. One button opens a voice agent that answers out loud and acts for you on tasks, calendar and messages, always with approval from the phone. Selected for AI Founders Lab 2026 (Endeavor and AWS), 2nd place on the AI track at HackaTwin. Built with a co-founder.</p>
+        <p class="body" data-i18n="orve">An always-on second brain. A phone app records and transcribes the day and turns what was said into people, to-dos and decisions that land in your notes. One button opens a voice agent that answers out loud and acts for you on tasks, calendar and messages, always with approval from the phone. Selected for AI Founders Lab 2026 (Endeavor and AWS), 2nd place in the AI track (Human off the Loop) at HackaTwin. Built with a co-founder.</p>
         <div class="stack">Kotlin · Android · iOS · Python · Supabase · ElevenLabs · Oracle Cloud</div>
         <div class="links"><span data-i18n="private">Code is private</span></div>
       </div>
@@ -331,9 +360,12 @@
           <h3>BrandGridBuilder</h3>
           <span class="meta">2025</span>
         </div>
-        <p class="body" data-i18n="bgb">Scraper and image pipeline that automated TikTok content for fashion brands. The account grew to 20,000 followers, with videos past 4.5 million views.</p>
+        <p class="body" data-i18n="bgb">Scraper and image pipeline that automated TikTok content for fashion brands. The account peaked at 20,000 followers, with videos past 4.5 million views.</p>
         <div class="stack">Python · Playwright · Pillow · NumPy</div>
-        <div class="links"><a href="https://github.com/Jeluva/BrandGridBuilder" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
+        <div class="links">
+          <a href="https://www.tiktok.com/@hypehaulzzz" target="_blank" rel="noopener">@hypehaulzzz</a>
+          <a href="https://github.com/Jeluva/BrandGridBuilder" target="_blank" rel="noopener" data-i18n="code">Code</a>
+        </div>
       </div>
     </div>
   </section>
@@ -433,8 +465,8 @@
     joter: "<li>ETL en Python que une el ERP (Tango) y la API de Mercado Libre para un catálogo de más de 5.000 SKUs</li><li>Modelos en estrella y tableros de Power BI de rentabilidad, rotación de stock y márgenes</li><li>Consultas heredadas de PostgreSQL reescritas con window functions y CTEs, con un 40% menos de tiempo de procesamiento</li><li>Controles automáticos que detectan diferencias de precios y de stock</li>",
     proj: "Proyectos",
     orveT: "Orve, antes Pendant",
-    orveMeta: "sept 2026 a hoy · 2° puesto HackaTwin",
-    orve: "Un segundo cerebro que escucha todo el día. Una app en el celular graba y transcribe, y de lo que se dijo saca personas, pendientes y decisiones que caen solos en tus notas. Un botón abre un agente de voz que contesta en voz alta y actúa por vos en tareas, calendario y mensajes, siempre con tu aprobación desde el celular. Seleccionado en AI Founders Lab 2026 (Endeavor y AWS), 2° puesto en el track de IA de la HackaTwin. Hecho con un cofundador.",
+    orveMeta: "sept 2026 a hoy · 2° puesto track de IA HackaTwin",
+    orve: "Un segundo cerebro que escucha todo el día. Una app en el celular graba y transcribe, y de lo que se dijo saca personas, pendientes y decisiones que caen solos en tus notas. Un botón abre un agente de voz que contesta en voz alta y actúa por vos en tareas, calendario y mensajes, siempre con tu aprobación desde el celular. Seleccionado en AI Founders Lab 2026 (Endeavor y AWS), 2° puesto en el track de IA (Human off the Loop) de la HackaTwin. Hecho con un cofundador.",
     private: "Código privado",
     mwMeta: "oct 2026 a hoy",
     mw: "Agente de marketing con IA que maneja el contenido de Instagram y el embudo de consultas por WhatsApp de un negocio de educación, Bonificando Puntaje, con una sola revisión humana por pieza. Estudia a la competencia y las noticias del nicho, arma el carrusel diario y dos reels por semana con video de IA, publica por la API de Instagram, sigue los anuncios a WhatsApp por costo por conversación y atribuye cada venta al anuncio que la trajo. Cada semana prueba un cambio de su propio backlog, lo mide y lo deja o lo revierte.",
@@ -450,7 +482,7 @@
     sgMeta: "jul 2026 · 2° puesto SideQuest",
     sg: "App de productividad que castiga la distracción en vez de premiar el foco. Clasifica la ventana activa con un LLM que conoce tu objetivo, detecta presencia con la cámara sin internet y escala de un aviso a cerrarte la pestaña. 2° puesto en el ANTIhackatón de SideQuest.",
     es: "Agregador de eventos locales: scrapers de sitios municipales y de lugares, extracción con LLM a un solo esquema, deduplicación con embeddings y una API geoespacial.",
-    bgb: "Scraper y pipeline de imágenes que automatizó contenido de TikTok de marcas de moda. La cuenta llegó a 20.000 seguidores y a videos de más de 4,5 millones de vistas.",
+    bgb: "Scraper y pipeline de imágenes que automatizó contenido de TikTok de marcas de moda. La cuenta llegó a un pico de 20.000 seguidores y a videos de más de 4,5 millones de vistas.",
     small: "Proyectos chicos",
     g1: "Apps y agentes",
     s1: "Contesta WhatsApp con tu voz",
