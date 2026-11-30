@@ -7,7 +7,6 @@
 <meta name="description" content="Full stack engineer for data and AI products. React, TypeScript, Python, SQL, Supabase. Open to remote roles.">
 <meta property="og:title" content="Jerónimo Vazza">
 <meta property="og:description" content="Full stack engineer for data and AI products">
-<meta property="og:image" content="https://jeluva.pages.dev/img/ajaia-editor.png">
 <meta name="theme-color" content="#0b0d14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,12 +41,24 @@
   ::selection { background: var(--accent); color: var(--deep); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-  /* Hero */
-  .hero { padding: 128px 0 96px; }
+  .top { display: flex; justify-content: flex-end; padding-top: 24px; }
+  .lang {
+    display: inline-flex; padding: 2px; border-radius: 8px; background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .lang button {
+    font: 500 12px/1 var(--mono); color: var(--muted); background: transparent; border: 0;
+    height: 28px; padding: 0 10px; border-radius: 6px; cursor: pointer;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .lang button:hover { color: var(--text); }
+  .lang button[aria-pressed="true"] { background: var(--raised); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+
+  .hero { padding: 96px 0 96px; }
   .name { font-size: 16px; font-weight: 500; color: var(--text-2); margin-bottom: 24px; }
   h1 {
     font-size: 56px; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em;
-    margin: 0; max-width: 14ch;
+    margin: 0; max-width: 15ch;
   }
   .sub { font-size: 19px; line-height: 30px; color: var(--text-2); max-width: 36rem; margin-top: 24px; }
   .status {
@@ -69,19 +80,17 @@
   .textlink { color: var(--text-2); padding: 0 8px; transition: color 150ms var(--ease); }
   .textlink:hover { color: var(--text); }
 
-  /* Sections */
   section { padding-top: 80px; }
   h2 { font-size: 14px; font-weight: 500; color: var(--muted); margin: 0 0 24px; }
   h3 { font-size: 16px; font-weight: 500; margin: 0; line-height: 24px; }
   .meta { font: 400 12px/24px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .stack { font: 400 12px/16px var(--mono); color: var(--muted); margin-top: 12px; }
-  .body { color: var(--text-2); margin-top: 4px; max-width: 60ch; }
-  .links { display: flex; gap: 20px; margin-top: 12px; font-size: 14px; }
+  .body { color: var(--text-2); margin-top: 4px; max-width: 64ch; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: 14px; }
   .links a { color: var(--accent); transition: color 150ms var(--ease); }
   .links a:hover { color: #f6c07c; }
   .links span { color: var(--muted); }
 
-  /* Focus */
   .focus { border-top: 1px solid var(--line); }
   .focus-row {
     display: grid; grid-template-columns: 200px 1fr; gap: 24px;
@@ -90,7 +99,6 @@
   .focus-row h3 { font-size: 15px; }
   .proof { font: 400 12px/16px var(--mono); color: var(--muted); margin-top: 8px; }
 
-  /* Rows */
   .rows { border-top: 1px solid var(--line); }
   .row { padding: 24px 0; border-bottom: 1px solid var(--line); }
   .row-head { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; }
@@ -98,21 +106,6 @@
   .row li { margin: 4px 0; }
   .row li::marker { color: var(--muted); }
 
-  /* Featured */
-  .featured {
-    background: var(--card); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line);
-    padding: 24px; margin-bottom: 8px;
-  }
-  .window {
-    margin-top: 24px; border-radius: 8px; overflow: hidden; background: #fff;
-    box-shadow: 0 0 0 1px var(--line), 0 16px 40px rgba(0, 0, 0, 0.35);
-  }
-  .window-bar { height: 28px; background: var(--raised); display: flex; align-items: center; gap: 6px; padding: 0 12px; }
-  .window-bar i { width: 8px; height: 8px; border-radius: 4px; background: rgba(238,240,245,0.16); }
-  .window-bar span { margin-left: 8px; font: 400 11px/1 var(--mono); color: var(--muted); }
-  .window img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 640; object-fit: cover; object-position: top; }
-
-  /* More */
   .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 0 24px; border-bottom: 1px solid var(--line); }
   .more h3 { font-size: 14px; color: var(--text-2); margin-bottom: 8px; }
   .more ul { list-style: none; margin: 0; padding: 0; }
@@ -121,7 +114,6 @@
   .more li a:hover { color: var(--accent); }
   .more li span { display: block; font: 400 12px/16px var(--mono); color: var(--muted); }
 
-  /* Certs */
   .certs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .certs li {
     display: flex; justify-content: space-between; gap: 24px; align-items: baseline;
@@ -148,14 +140,13 @@
 
   @media (max-width: 720px) {
     main { padding: 0 16px 64px; }
-    .hero { padding: 64px 0 48px; }
+    .top { padding-top: 16px; }
+    .hero { padding: 48px 0 48px; }
     h1 { font-size: 38px; }
     .sub { font-size: 17px; line-height: 28px; }
     section { padding-top: 64px; }
     .focus-row { grid-template-columns: 1fr; gap: 4px; }
     .row-head, .certs li { flex-direction: column; gap: 0; }
-    .featured { padding: 16px; border-radius: 12px; }
-    .window { border-radius: 4px; }
     .more { grid-template-columns: 1fr; gap: 16px; }
   }
 </style>
@@ -163,54 +154,61 @@
 <body>
 <main>
 
+  <div class="top">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+
   <header class="hero">
     <div class="name">Jerónimo Vazza</div>
-    <h1>Full stack engineer for data and AI products</h1>
-    <p class="sub">I build products end to end, from the Postgres schema to the React screen, and put AI agents to work inside real workflows. Two and a half years in data, now full stack for a yacht charter company in Miami.</p>
-    <div class="status"><span class="dot" aria-hidden="true"></span>Open to remote full stack, data and AI engineering roles</div>
+    <h1 data-i18n="h1">Full stack engineer for data and AI products</h1>
+    <p class="sub" data-i18n="sub">I build products end to end, from the Postgres schema to the React screen, and put AI agents to work inside real workflows. Two and a half years in data, now full stack for a yacht charter company in Miami.</p>
+    <div class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="status">Open to remote full stack, data and AI engineering roles</span></div>
     <div class="actions">
-      <a class="btn primary" href="mailto:jejo.luca@gmail.com">Email me</a>
+      <a class="btn primary" href="mailto:jejo.luca@gmail.com" data-i18n="email">Email me</a>
       <a class="btn secondary" href="https://www.linkedin.com/in/jeronimovazza" target="_blank" rel="noopener">LinkedIn</a>
       <a class="textlink" href="https://github.com/Jeluva" target="_blank" rel="noopener">GitHub</a>
     </div>
   </header>
 
   <section aria-labelledby="focus">
-    <h2 id="focus">What I'm focused on</h2>
+    <h2 id="focus" data-i18n="focus">What I'm focused on</h2>
     <div class="focus">
       <div class="focus-row">
-        <h3>Product engineering</h3>
+        <h3 data-i18n="f1t">Product engineering</h3>
         <div>
-          <p class="body">Whole features across database, API and UI, with access rules enforced on the server and saves that never lose work.</p>
-          <p class="proof">Ritzy broker platform · Ajaia Docs</p>
+          <p class="body" data-i18n="f1">Whole features across database, API and UI, with access rules enforced on the server and saves that never lose work.</p>
+          <p class="proof">Ritzy broker platform · Lyricly · CLARA</p>
         </div>
       </div>
       <div class="focus-row">
-        <h3>Data engineering</h3>
+        <h3 data-i18n="f2t">Data engineering</h3>
         <div>
-          <p class="body">Pipelines that keep running on their own, dimensional models people can report on, and SQL that stays fast.</p>
-          <p class="proof">DP-700 · DP-750 · ETL for 5,000+ SKUs</p>
+          <p class="body" data-i18n="f2">Pipelines that keep running on their own, dimensional models people can report on, and SQL that stays fast.</p>
+          <p class="proof" data-i18n="f2p">DP-700 · DP-750 · ETL for 5,000+ SKUs</p>
         </div>
       </div>
       <div class="focus-row">
-        <h3>Applied AI</h3>
+        <h3 data-i18n="f3t">Applied AI</h3>
         <div>
-          <p class="body">Agents and MCP servers that do real work, with a person approving the steps that matter.</p>
-          <p class="proof">Romeo · Pendant · Eventos MCP · AI-200</p>
+          <p class="body" data-i18n="f3">Agents that do real work in production, from voice to sales and marketing, with a person approving the steps that matter.</p>
+          <p class="proof">Orve · MediaWorm · Negocios sin web · AI-200</p>
         </div>
       </div>
     </div>
   </section>
 
   <section aria-labelledby="experience">
-    <h2 id="experience">Experience</h2>
+    <h2 id="experience" data-i18n="exp">Experience</h2>
     <div class="rows">
       <div class="row">
         <div class="row-head">
           <h3>Full Stack Developer, Ritzy Charters</h3>
-          <span class="meta">Aug 2026 to now · remote, Miami</span>
+          <span class="meta" data-i18n="ritzyMeta">Aug 2026 to now · remote, Miami</span>
         </div>
-        <ul>
+        <ul data-i18n="ritzy">
           <li>Internal platform the sales team uses end to end: yachts, quotes, bookings and commissions</li>
           <li>Sync pipelines from industry APIs and the CRM into the app database and the CMS, with scheduled jobs and failure recovery</li>
           <li>Sales dashboard, plus invoicing and reporting for yacht owners</li>
@@ -221,10 +219,10 @@
       </div>
       <div class="row">
         <div class="row-head">
-          <h3>Data Analyst, JoterHogar</h3>
-          <span class="meta">Jan 2024 to Aug 2026 · Buenos Aires</span>
+          <h3 data-i18n="joterT">Data Analyst, JoterHogar</h3>
+          <span class="meta" data-i18n="joterMeta">Jan 2024 to Aug 2026 · Buenos Aires</span>
         </div>
-        <ul>
+        <ul data-i18n="joter">
           <li>Python ETL joining the ERP (Tango) and the Mercado Libre API for a catalog of 5,000+ SKUs</li>
           <li>Star schema models and Power BI dashboards for profitability, inventory turnover and margins</li>
           <li>Rewrote legacy PostgreSQL queries with window functions and CTEs, cutting processing time by 40%</li>
@@ -236,176 +234,172 @@
   </section>
 
   <section aria-labelledby="projects">
-    <h2 id="projects">Projects</h2>
-
-    <article class="featured">
-      <div class="row-head">
-        <h3>Ajaia Docs</h3>
-        <span class="meta">Nov 2026</span>
-      </div>
-      <p class="body">Collaborative document editor with sharing by role, server-side access control, version history with restore, and conflict handling that never overwrites someone else's save. Imports .md and .docx.</p>
-      <div class="stack">React · Tiptap · Cloudflare Workers · Durable Objects · SQLite</div>
-      <div class="links">
-        <a href="https://ajaia-docs.jeluva.workers.dev" target="_blank" rel="noopener">Live demo</a>
-        <a href="https://github.com/Jeluva/ajaia-docs" target="_blank" rel="noopener">Code</a>
-      </div>
-      <div class="window">
-        <div class="window-bar"><i></i><i></i><i></i><span>ajaia-docs.jeluva.workers.dev</span></div>
-        <img src="img/ajaia-editor.png" alt="Ajaia Docs editor with a shared document open, formatting toolbar, History and Share buttons" width="1280" height="640" loading="lazy">
-      </div>
-    </article>
-
+    <h2 id="projects" data-i18n="proj">Projects</h2>
     <div class="rows">
       <div class="row">
         <div class="row-head">
-          <h3>Pendant</h3>
-          <span class="meta">2026</span>
+          <h3 data-i18n="orveT">Orve, formerly Pendant</h3>
+          <span class="meta" data-i18n="orveMeta">Sep 2026 to now · 2nd place HackaTwin</span>
         </div>
-        <p class="body">Voice assistant that listens to what you ask during the day and acts on it: calendar, notes, reminders. Android app plus an always-on server. Selected for AI Founders Lab (Endeavor and AWS), 43 out of 190+ projects.</p>
-        <div class="stack">Kotlin · Python · AWS · LLMs</div>
-        <div class="links"><span>Code is private</span></div>
+        <p class="body" data-i18n="orve">An always-on second brain. A phone app records and transcribes the day and turns what was said into people, to-dos and decisions that land in your notes. One button opens a voice agent that answers out loud and acts for you on tasks, calendar and messages, always with approval from the phone. Selected for AI Founders Lab 2026 (Endeavor and AWS), 2nd place on the AI track at HackaTwin. Built with a co-founder.</p>
+        <div class="stack">Kotlin · Android · iOS · Python · Supabase · ElevenLabs · Oracle Cloud</div>
+        <div class="links"><span data-i18n="private">Code is private</span></div>
       </div>
       <div class="row">
         <div class="row-head">
-          <h3>Romeo</h3>
-          <span class="meta">Oct 2026</span>
+          <h3>MediaWorm</h3>
+          <span class="meta" data-i18n="mwMeta">Oct 2026 to now</span>
         </div>
-        <p class="body">Open source assistant that answers WhatsApp in its owner's voice, using their notes and calendar. Runs locally. Demoed live at SideQuest LOVE.exe.</p>
-        <div class="stack">TypeScript · Node.js · Claude API · Baileys</div>
-        <div class="links"><a href="https://github.com/Jeluva/romeo" target="_blank" rel="noopener">Code</a></div>
+        <p class="body" data-i18n="mw">AI marketing agent that runs the Instagram content and the WhatsApp lead funnel of an education business, Bonificando Puntaje, with one human review per piece. It studies competitors and niche news, makes the daily carousel and two weekly reels with AI video, publishes through the Instagram API, tracks click-to-WhatsApp ads by cost per conversation and ties each sale to the ad that produced it. Every week it tries one change from its own backlog, measures it and keeps or reverts it.</p>
+        <div class="stack">Python · Instagram Graph API · Meta Ads · Claude · ffmpeg · Pillow</div>
+        <div class="links">
+          <a href="https://www.instagram.com/bonificandopuntaje/" target="_blank" rel="noopener">@bonificandopuntaje</a>
+          <span data-i18n="private">Code is private</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-head">
+          <h3>Negocios sin web</h3>
+          <span class="meta" data-i18n="nswMeta">Nov 2026 to now</span>
+        </div>
+        <p class="body" data-i18n="nsw">Automated lead generation. Every day it finds local businesses with no website through the Google Places API, builds a demo site for each one from its own photos and reviews, publishes it on Cloudflare Pages and starts the conversation on WhatsApp. An LLM answers the replies with a restricted context, guardrails block prices, discounts or links that are not allowed, and the chat is handed over only when the customer wants to close.</p>
+        <div class="stack">Python · Google Places API · Cloudflare Pages · Claude · SQLite · Oracle Cloud</div>
+        <div class="links"><span data-i18n="private">Code is private</span></div>
       </div>
       <div class="row">
         <div class="row-head">
           <h3>CLARA</h3>
           <span class="meta">Jul 2026</span>
         </div>
-        <p class="body">Portfolio analysis desk with six views. Medallion architecture, idempotent ingestion from market and news APIs, risk metrics. 174 tests across backend and frontend.</p>
-        <div class="stack">Python · FastAPI · SQLAlchemy · Postgres · React</div>
+        <p class="body" data-i18n="clara">Investment portfolio analysis desk with six views. Medallion architecture, idempotent ingestion from market and news APIs, data quality checks and risk metrics verified by hand. 174 automated tests across backend and frontend.</p>
+        <div class="stack">Python · FastAPI · SQLAlchemy · Postgres · Docker · React</div>
         <div class="links">
-          <a href="https://clara-jet.vercel.app" target="_blank" rel="noopener">Live demo</a>
-          <a href="https://github.com/Jeluva/CLARA" target="_blank" rel="noopener">Code</a>
+          <a href="https://clara-jet.vercel.app" target="_blank" rel="noopener" data-i18n="live">Live demo</a>
+          <a href="https://github.com/Jeluva/CLARA" target="_blank" rel="noopener" data-i18n="code">Code</a>
         </div>
       </div>
       <div class="row">
         <div class="row-head">
-          <h3>World Cup 2026 odds tracker</h3>
-          <span class="meta">Jun 2026</span>
+          <h3>Lyricly</h3>
+          <span class="meta">Jul 2026</span>
         </div>
-        <p class="body">Live World Cup probabilities with the bookmaker margin removed, plus a Poisson model for the score. Serverless ETL every 15 minutes at $0 a month.</p>
-        <div class="stack">React · TypeScript · Node.js · GitHub Actions</div>
-        <div class="links">
-          <a href="https://wc2026-odds-three.vercel.app" target="_blank" rel="noopener">Live demo</a>
-          <a href="https://github.com/Jeluva/wc2026-odds" target="_blank" rel="noopener">Code</a>
-        </div>
+        <p class="body" data-i18n="lyricly">Learn a language through song lyrics, including underground tracks the big apps do not cover. Synced lyrics, line-by-line translation, slang explanations with an LLM, a practice mode and Spotify login with PKCE. API keys stay behind serverless proxies.</p>
+        <div class="stack">React · TypeScript · Vite · DeepL · Gemini · Spotify API · Vercel</div>
+        <div class="links"><a href="https://lyricly-ten.vercel.app" target="_blank" rel="noopener" data-i18n="live">Live demo</a></div>
       </div>
       <div class="row">
         <div class="row-head">
-          <h3>EventScope</h3>
+          <h3 data-i18n="wcT">World Cup 2026 odds tracker</h3>
           <span class="meta">Jun 2026</span>
         </div>
-        <p class="body">Local events aggregator: scrapers for municipal sites and venues, LLM extraction into one schema, deduplication with embeddings, and a geospatial API.</p>
-        <div class="stack">Python · FastAPI · PostGIS · LLMs</div>
-        <div class="links"><a href="https://github.com/Jeluva/EventScope" target="_blank" rel="noopener">Code</a></div>
+        <p class="body" data-i18n="wc">Live probabilities for every World Cup match with the bookmaker margin removed, plus a Poisson model for the most likely score. A serverless ETL every 15 minutes at $0 a month that ran on its own for the whole tournament.</p>
+        <div class="stack">React · TypeScript · Node.js · GitHub Actions · Vercel</div>
+        <div class="links">
+          <a href="https://wc2026-odds-three.vercel.app" target="_blank" rel="noopener" data-i18n="live">Live demo</a>
+          <a href="https://github.com/Jeluva/wc2026-odds" target="_blank" rel="noopener" data-i18n="code">Code</a>
+        </div>
       </div>
       <div class="row">
         <div class="row-head">
           <h3>Eventos MCP</h3>
           <span class="meta">Oct 2026</span>
         </div>
-        <p class="body">MCP server that searches Buenos Aires events across Luma, Meetup and two local sites without paid APIs. Around 1,800 events every two weeks, deduplicated, with a fallback strategy per source.</p>
-        <div class="stack">TypeScript · Node.js · MCP</div>
-        <div class="links"><a href="https://github.com/Jeluva/eventos-mcp" target="_blank" rel="noopener">Code</a></div>
+        <p class="body" data-i18n="ev">MCP server that lets an AI assistant search Buenos Aires events across Luma, Meetup and two local sites without paid APIs. Around 1,800 events every two weeks in one format, deduplicated, with a chain of fallback strategies per source.</p>
+        <div class="stack">TypeScript · Node.js · MCP · GraphQL</div>
+        <div class="links"><a href="https://github.com/Jeluva/eventos-mcp" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
       </div>
       <div class="row">
         <div class="row-head">
           <h3>SERGEANT</h3>
-          <span class="meta">Jul 2026 · 2nd place</span>
+          <span class="meta" data-i18n="sgMeta">Jul 2026 · 2nd place SideQuest</span>
         </div>
-        <p class="body">Desktop app that notices when you get distracted, from what is on screen and from the camera, and acts on it. Second place at the SideQuest ANTIhackathon.</p>
-        <div class="stack">Python · OpenCV · MediaPipe · Groq</div>
-        <div class="links"><a href="https://github.com/Jeluva/sergeant" target="_blank" rel="noopener">Code</a></div>
+        <p class="body" data-i18n="sg">Productivity app that punishes distraction instead of rewarding focus. It classifies the active window with an LLM that knows your goal, checks presence with the webcam offline, and escalates from a warning to closing the tab. Second place at the SideQuest ANTIhackathon.</p>
+        <div class="stack">Python · Groq · OpenCV · MediaPipe · SQLite</div>
+        <div class="links"><a href="https://github.com/Jeluva/sergeant" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
+      </div>
+      <div class="row">
+        <div class="row-head">
+          <h3>EventScope</h3>
+          <span class="meta">Jun 2026</span>
+        </div>
+        <p class="body" data-i18n="es">Local events aggregator: scrapers for municipal sites and venues, LLM extraction into one schema, deduplication with embeddings and a geospatial API.</p>
+        <div class="stack">Python · FastAPI · PostGIS · LLMs</div>
+        <div class="links"><a href="https://github.com/Jeluva/EventScope" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
       </div>
       <div class="row">
         <div class="row-head">
           <h3>BrandGridBuilder</h3>
           <span class="meta">2025</span>
         </div>
-        <p class="body">Content automation for fashion brands on TikTok. The account grew to 20,000 followers, with videos past 4.5 million views.</p>
-        <div class="stack">Python · Playwright</div>
-        <div class="links"><a href="https://github.com/Jeluva/BrandGridBuilder" target="_blank" rel="noopener">Code</a></div>
-      </div>
-      <div class="row">
-        <div class="row-head">
-          <h3>tvcast</h3>
-          <span class="meta">Nov 2026</span>
-        </div>
-        <p class="body">Command line tool that casts any HLS stream to a Chromecast, even when the site has no Cast button.</p>
-        <div class="stack">Python · CLI</div>
-        <div class="links"><a href="https://github.com/Jeluva/tvcast" target="_blank" rel="noopener">Code</a></div>
+        <p class="body" data-i18n="bgb">Scraper and image pipeline that automated TikTok content for fashion brands. The account grew to 20,000 followers, with videos past 4.5 million views.</p>
+        <div class="stack">Python · Playwright · Pillow · NumPy</div>
+        <div class="links"><a href="https://github.com/Jeluva/BrandGridBuilder" target="_blank" rel="noopener" data-i18n="code">Code</a></div>
       </div>
     </div>
   </section>
 
   <section aria-labelledby="smaller">
-    <h2 id="smaller">Smaller builds</h2>
+    <h2 id="smaller" data-i18n="small">Smaller builds</h2>
     <div class="more">
       <div>
-        <h3>Data and ML</h3>
+        <h3 data-i18n="g1">Apps and agents</h3>
         <ul>
-          <li><a href="https://github.com/Jeluva/pgvector-notas" target="_blank" rel="noopener">pgvector-notas</a><span>Semantic search on Postgres</span></li>
-          <li><a href="https://github.com/Jeluva/deltalog" target="_blank" rel="noopener">deltalog</a><span>Delta Lake with time travel</span></li>
-          <li><a href="https://github.com/Jeluva/anomalias-serie" target="_blank" rel="noopener">anomalias-serie</a><span>PyTorch autoencoder</span></li>
-          <li><a href="https://github.com/Jeluva/clasificador-tickets" target="_blank" rel="noopener">clasificador-tickets</a><span>scikit-learn text classifier</span></li>
-          <li><a href="https://github.com/Jeluva/adf-pipeline-kit" target="_blank" rel="noopener">adf-pipeline-kit</a><span>Azure Data Factory tooling</span></li>
+          <li><a href="https://github.com/Jeluva/romeo" target="_blank" rel="noopener">romeo</a><span data-i18n="s1">WhatsApp replies in your voice</span></li>
+          <li><a href="https://github.com/Jeluva/ajaia-docs" target="_blank" rel="noopener">ajaia-docs</a><span data-i18n="s2">Collaborative editor on Workers</span></li>
+          <li><a href="https://github.com/Jeluva/tvcast" target="_blank" rel="noopener">tvcast</a><span data-i18n="s3">Cast HLS to Chromecast</span></li>
+          <li><a href="https://github.com/Jeluva/ranking-redis" target="_blank" rel="noopener">ranking-redis</a><span data-i18n="s4">Leaderboard on Redis</span></li>
+          <li><a href="https://github.com/Jeluva/webhook-lab-stripe" target="_blank" rel="noopener">webhook-lab-stripe</a><span data-i18n="s5">Stripe signature checks</span></li>
+          <li><a href="https://github.com/Jeluva/acortador-links-nest" target="_blank" rel="noopener">acortador-links-nest</a><span data-i18n="s6">NestJS URL shortener</span></li>
         </ul>
       </div>
       <div>
-        <h3>Cloud and DevOps</h3>
+        <h3 data-i18n="g2">Data and ML</h3>
         <ul>
-          <li><a href="https://github.com/Jeluva/kubelint" target="_blank" rel="noopener">kubelint</a><span>Kubernetes linter in Go</span></li>
-          <li><a href="https://github.com/Jeluva/tf-env-renderer" target="_blank" rel="noopener">tf-env-renderer</a><span>Terraform with tests</span></li>
-          <li><a href="https://github.com/Jeluva/pipelint" target="_blank" rel="noopener">pipelint</a><span>Azure Pipelines linter</span></li>
-          <li><a href="https://github.com/Jeluva/gcp-iam-audit" target="_blank" rel="noopener">gcp-iam-audit</a><span>GCP IAM policy review</span></li>
-          <li><a href="https://github.com/Jeluva/dynamo-turnos" target="_blank" rel="noopener">dynamo-turnos</a><span>Bookings on DynamoDB</span></li>
+          <li><a href="https://github.com/Jeluva/pgvector-notas" target="_blank" rel="noopener">pgvector-notas</a><span data-i18n="s7">Semantic search on Postgres</span></li>
+          <li><a href="https://github.com/Jeluva/deltalog" target="_blank" rel="noopener">deltalog</a><span data-i18n="s8">Delta Lake with time travel</span></li>
+          <li><a href="https://github.com/Jeluva/anomalias-serie" target="_blank" rel="noopener">anomalias-serie</a><span data-i18n="s9">PyTorch autoencoder</span></li>
+          <li><a href="https://github.com/Jeluva/clasificador-tickets" target="_blank" rel="noopener">clasificador-tickets</a><span data-i18n="s10">scikit-learn text classifier</span></li>
+          <li><a href="https://github.com/Jeluva/adf-pipeline-kit" target="_blank" rel="noopener">adf-pipeline-kit</a><span data-i18n="s11">Azure Data Factory tooling</span></li>
         </ul>
       </div>
       <div>
-        <h3>Backend</h3>
+        <h3 data-i18n="g3">Cloud and backend</h3>
         <ul>
-          <li><a href="https://github.com/Jeluva/acortador-links-nest" target="_blank" rel="noopener">acortador-links-nest</a><span>NestJS URL shortener</span></li>
-          <li><a href="https://github.com/Jeluva/gastos-api" target="_blank" rel="noopener">gastos-api</a><span>Spring Boot 3, Java 21</span></li>
-          <li><a href="https://github.com/Jeluva/ranking-redis" target="_blank" rel="noopener">ranking-redis</a><span>Leaderboard on Redis</span></li>
-          <li><a href="https://github.com/Jeluva/webhook-lab-stripe" target="_blank" rel="noopener">webhook-lab-stripe</a><span>Stripe signature checks</span></li>
-          <li><a href="https://github.com/Jeluva/horas-api" target="_blank" rel="noopener">horas-api</a><span>Laravel time tracking</span></li>
+          <li><a href="https://github.com/Jeluva/kubelint" target="_blank" rel="noopener">kubelint</a><span data-i18n="s12">Kubernetes linter in Go</span></li>
+          <li><a href="https://github.com/Jeluva/tf-env-renderer" target="_blank" rel="noopener">tf-env-renderer</a><span data-i18n="s13">Terraform with tests</span></li>
+          <li><a href="https://github.com/Jeluva/pipelint" target="_blank" rel="noopener">pipelint</a><span data-i18n="s14">Azure Pipelines linter</span></li>
+          <li><a href="https://github.com/Jeluva/gcp-iam-audit" target="_blank" rel="noopener">gcp-iam-audit</a><span data-i18n="s15">GCP IAM policy review</span></li>
+          <li><a href="https://github.com/Jeluva/dynamo-turnos" target="_blank" rel="noopener">dynamo-turnos</a><span data-i18n="s16">Bookings on DynamoDB</span></li>
+          <li><a href="https://github.com/Jeluva/gastos-api" target="_blank" rel="noopener">gastos-api</a><span data-i18n="s17">Spring Boot 3, Java 21</span></li>
         </ul>
       </div>
     </div>
   </section>
 
   <section aria-labelledby="certs">
-    <h2 id="certs">Certifications</h2>
+    <h2 id="certs" data-i18n="certs">Certifications</h2>
     <ul class="certs">
-      <li><span>Fabric Data Engineer Associate (DP-700)</span><span class="meta"><span class="issuer">Microsoft</span> · Nov 2026</span></li>
-      <li><span>Azure Databricks Data Engineer Associate (DP-750)</span><span class="meta"><span class="issuer">Microsoft</span> · Aug 2026</span></li>
-      <li><span>Azure AI Cloud Developer Associate (AI-200)</span><span class="meta"><span class="issuer">Microsoft</span> · Nov 2026</span></li>
-      <li><span>Applied Skills: Streamline business workflows with AI chat</span><span class="meta"><span class="issuer">Microsoft</span> · Jul 2026</span></li>
-      <li><span>IELTS Academic 7.5, C1</span><span class="meta"><span class="issuer">IELTS</span> · Dec 2023</span></li>
-      <li><span>Tango Elite, ERP consultant</span><span class="meta"><span class="issuer">Axoft</span> · Aug 2026</span></li>
-      <li><span>Python development</span><span class="meta"><span class="issuer">Buenos Aires City</span> · Jul 2023</span></li>
-      <li><span>Mobile apps with Kotlin</span><span class="meta"><span class="issuer">Buenos Aires City</span> · Jul 2023</span></li>
-      <li><span>B2 First</span><span class="meta"><span class="issuer">Cambridge</span> · Feb 2022</span></li>
+      <li><span>Fabric Data Engineer Associate (DP-700)</span><span class="meta"><span class="issuer">Microsoft</span> · <span data-i18n="nov26">Nov 2026</span></span></li>
+      <li><span>Azure Databricks Data Engineer Associate (DP-750)</span><span class="meta"><span class="issuer">Microsoft</span> · <span data-i18n="aug26">Aug 2026</span></span></li>
+      <li><span>Azure AI Cloud Developer Associate (AI-200)</span><span class="meta"><span class="issuer">Microsoft</span> · <span data-i18n="nov26">Nov 2026</span></span></li>
+      <li><span>Applied Skills: Streamline business workflows with AI chat</span><span class="meta"><span class="issuer">Microsoft</span> · <span data-i18n="jul26">Jul 2026</span></span></li>
+      <li><span>IELTS Academic 7.5, C1</span><span class="meta"><span class="issuer">IELTS</span> · <span data-i18n="dec23">Dec 2023</span></span></li>
+      <li><span data-i18n="c6">Tango Elite, ERP consultant</span><span class="meta"><span class="issuer">Axoft</span> · <span data-i18n="aug26">Aug 2026</span></span></li>
+      <li><span data-i18n="c7">Python development</span><span class="meta"><span class="issuer" data-i18n="gcba">Buenos Aires City</span> · <span data-i18n="jul23">Jul 2023</span></span></li>
+      <li><span data-i18n="c8">Mobile apps with Kotlin</span><span class="meta"><span class="issuer" data-i18n="gcba">Buenos Aires City</span> · <span data-i18n="jul23">Jul 2023</span></span></li>
+      <li><span>B2 First</span><span class="meta"><span class="issuer">Cambridge</span> · <span data-i18n="feb22">Feb 2022</span></span></li>
     </ul>
   </section>
 
   <section aria-labelledby="education">
-    <h2 id="education">Education</h2>
+    <h2 id="education" data-i18n="edu">Education</h2>
     <div class="rows">
       <div class="row">
         <div class="row-head">
-          <h3>Information Systems Engineering, UTN FRBA</h3>
-          <span class="meta">2023 to now</span>
+          <h3 data-i18n="utn">Information Systems Engineering, UTN FRBA</h3>
+          <span class="meta" data-i18n="utnMeta">2023 to now</span>
         </div>
-        <p class="body">Spanish native · English C1 · Japanese basic</p>
+        <p class="body" data-i18n="langs">Spanish native · English C1 · Japanese basic</p>
       </div>
     </div>
   </section>
@@ -415,5 +409,108 @@
     <span><a href="mailto:jejo.luca@gmail.com">jejo.luca@gmail.com</a></span>
   </footer>
 </main>
+
+<script>
+(function () {
+  var ES = {
+    h1: "Ingeniero full stack para productos de datos e IA",
+    sub: "Construyo productos de punta a punta, desde el esquema en Postgres hasta la pantalla en React, y pongo agentes de IA a trabajar dentro de procesos reales. Dos años y medio en datos, hoy full stack para una empresa de alquiler de yates en Miami.",
+    status: "Abierto a roles remotos de full stack, data e IA",
+    email: "Escribime",
+    focus: "En qué me estoy enfocando",
+    f1t: "Ingeniería de producto",
+    f1: "Funcionalidades completas entre base de datos, API e interfaz, con los permisos validados en el servidor y guardados que nunca pierden trabajo.",
+    f2t: "Ingeniería de datos",
+    f2: "Pipelines que corren solos, modelos dimensionales sobre los que se puede reportar y SQL que sigue siendo rápido.",
+    f2p: "DP-700 · DP-750 · ETL de más de 5.000 SKUs",
+    f3t: "IA aplicada",
+    f3: "Agentes que trabajan en producción, de la voz a ventas y marketing, con una persona aprobando los pasos importantes.",
+    exp: "Experiencia",
+    ritzyMeta: "ago 2026 a hoy · remoto, Miami",
+    ritzy: "<li>Plataforma interna que usa el equipo comercial de punta a punta: yates, cotizaciones, reservas y comisiones</li><li>Sincronización de las APIs de la industria y del CRM con la base de la app y el CMS, con tareas programadas y recuperación ante fallas</li><li>Dashboard de ventas, facturación y reportes para los dueños de los barcos</li><li>Sitio web público y migración al dominio de la nueva marca sin cortes</li><li>Iteraciones semanales que pasan por stage y producción, con agentes de IA trabajando en paralelo</li>",
+    joterT: "Analista de datos, JoterHogar",
+    joterMeta: "ene 2024 a ago 2026 · Buenos Aires",
+    joter: "<li>ETL en Python que une el ERP (Tango) y la API de Mercado Libre para un catálogo de más de 5.000 SKUs</li><li>Modelos en estrella y tableros de Power BI de rentabilidad, rotación de stock y márgenes</li><li>Consultas heredadas de PostgreSQL reescritas con window functions y CTEs, con un 40% menos de tiempo de procesamiento</li><li>Controles automáticos que detectan diferencias de precios y de stock</li>",
+    proj: "Proyectos",
+    orveT: "Orve, antes Pendant",
+    orveMeta: "sept 2026 a hoy · 2° puesto HackaTwin",
+    orve: "Un segundo cerebro que escucha todo el día. Una app en el celular graba y transcribe, y de lo que se dijo saca personas, pendientes y decisiones que caen solos en tus notas. Un botón abre un agente de voz que contesta en voz alta y actúa por vos en tareas, calendario y mensajes, siempre con tu aprobación desde el celular. Seleccionado en AI Founders Lab 2026 (Endeavor y AWS), 2° puesto en el track de IA de la HackaTwin. Hecho con un cofundador.",
+    private: "Código privado",
+    mwMeta: "oct 2026 a hoy",
+    mw: "Agente de marketing con IA que maneja el contenido de Instagram y el embudo de consultas por WhatsApp de un negocio de educación, Bonificando Puntaje, con una sola revisión humana por pieza. Estudia a la competencia y las noticias del nicho, arma el carrusel diario y dos reels por semana con video de IA, publica por la API de Instagram, sigue los anuncios a WhatsApp por costo por conversación y atribuye cada venta al anuncio que la trajo. Cada semana prueba un cambio de su propio backlog, lo mide y lo deja o lo revierte.",
+    nswMeta: "nov 2026 a hoy",
+    nsw: "Generación de clientes automatizada. Todos los días encuentra negocios sin página web con la API de Google Places, les arma una demo con sus propias fotos y reseñas, la publica en Cloudflare Pages y arranca la charla por WhatsApp. Un LLM contesta con un contexto acotado, hay controles que frenan precios, descuentos o links no permitidos, y la charla pasa a una persona solo cuando el cliente quiere cerrar.",
+    clara: "Mesa de análisis de carteras de inversión con seis vistas. Arquitectura medallion, ingesta idempotente de APIs de mercado y noticias, controles de calidad de datos y métricas de riesgo verificadas a mano. 174 tests automáticos entre backend y frontend.",
+    live: "Ver en vivo",
+    code: "Código",
+    lyricly: "Aprender idiomas con letras de canciones, incluso temas under que las apps grandes no tienen. Letra sincronizada, traducción línea por línea, explicación de jerga con un LLM, modo práctica y login con Spotify por PKCE. Las claves de las APIs quedan detrás de funciones serverless.",
+    wcT: "Probabilidades del Mundial 2026",
+    wc: "Probabilidades en vivo de cada partido del Mundial sin el margen de la casa de apuestas, más un modelo de Poisson para el resultado más probable. Un ETL serverless cada 15 minutos que cuesta $0 por mes y corrió solo todo el torneo.",
+    ev: "Servidor MCP para que un asistente de IA busque eventos de Buenos Aires en Luma, Meetup y dos sitios locales sin pagar APIs. Unos 1.800 eventos por quincena en un solo formato, sin repetidos, con estrategias de respaldo por fuente.",
+    sgMeta: "jul 2026 · 2° puesto SideQuest",
+    sg: "App de productividad que castiga la distracción en vez de premiar el foco. Clasifica la ventana activa con un LLM que conoce tu objetivo, detecta presencia con la cámara sin internet y escala de un aviso a cerrarte la pestaña. 2° puesto en el ANTIhackatón de SideQuest.",
+    es: "Agregador de eventos locales: scrapers de sitios municipales y de lugares, extracción con LLM a un solo esquema, deduplicación con embeddings y una API geoespacial.",
+    bgb: "Scraper y pipeline de imágenes que automatizó contenido de TikTok de marcas de moda. La cuenta llegó a 20.000 seguidores y a videos de más de 4,5 millones de vistas.",
+    small: "Proyectos chicos",
+    g1: "Apps y agentes",
+    s1: "Contesta WhatsApp con tu voz",
+    s2: "Editor colaborativo en Workers",
+    s3: "HLS al Chromecast",
+    s4: "Ranking sobre Redis",
+    s5: "Firmas de webhooks de Stripe",
+    s6: "Acortador de links en NestJS",
+    g2: "Datos y ML",
+    s7: "Búsqueda semántica en Postgres",
+    s8: "Delta Lake con time travel",
+    s9: "Autoencoder en PyTorch",
+    s10: "Clasificador de texto con scikit-learn",
+    s11: "Herramientas para Azure Data Factory",
+    g3: "Cloud y backend",
+    s12: "Linter de Kubernetes en Go",
+    s13: "Terraform con tests",
+    s14: "Linter de Azure Pipelines",
+    s15: "Revisión de políticas IAM de GCP",
+    s16: "Turnos sobre DynamoDB",
+    s17: "Spring Boot 3, Java 21",
+    certs: "Certificaciones",
+    nov26: "nov 2026", aug26: "ago 2026", jul26: "jul 2026", dec23: "dic 2023", jul23: "jul 2023", feb22: "feb 2022",
+    c6: "Tango Elite, consultor de ERP",
+    c7: "Desarrollo con Python",
+    c8: "Apps móviles con Kotlin",
+    gcba: "Ciudad de Buenos Aires",
+    edu: "Estudios",
+    utn: "Ingeniería en Sistemas de Información, UTN FRBA",
+    utnMeta: "2023 a hoy",
+    langs: "Español nativo · inglés C1 · japonés básico"
+  };
+
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var EN = {};
+  nodes.forEach(function (n) { var k = n.getAttribute("data-i18n"); if (!(k in EN)) EN[k] = n.innerHTML; });
+
+  function apply(lang) {
+    var dict = lang === "es" ? ES : EN;
+    nodes.forEach(function (n) {
+      var k = n.getAttribute("data-i18n");
+      if (dict[k] != null) n.innerHTML = dict[k];
+    });
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+    });
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+
+  var start = "en";
+  var q = new URLSearchParams(location.search).get("lang");
+  if (q === "es" || q === "en") start = q;
+  else { try { if (localStorage.getItem("lang") === "es") start = "es"; } catch (e) {} }
+  if (start === "es") apply("es");
+
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-set-lang")); });
+  });
+})();
+</script>
 </body>
 </html>
